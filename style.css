@@ -1,0 +1,477 @@
+:root {
+  --color-background: #f8f5ef;
+  --color-surface: #fffdf9;
+  --color-text: #27352f;
+  --color-muted: #6d7970;
+  --color-accent: #5f8b78;
+  --color-accent-dark: #426d5b;
+  --color-border: #dfe4dc;
+  --color-sky: #dcece8;
+  --color-peach: #f3cdbd;
+  --content-width: 960px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-dark);
+}
+
+.container {
+  width: min(100% - 3rem, var(--content-width));
+  margin: 0 auto;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(255, 253, 249, 0.88);
+}
+
+.header-content {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.site-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-text);
+  font-size: 1.15rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.site-title::before {
+  width: 1.15rem;
+  height: 0.9rem;
+  display: inline-block;
+  background: var(--color-accent);
+  clip-path: polygon(0 100%, 37% 30%, 52% 56%, 68% 12%, 100% 100%);
+  content: "";
+}
+
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+nav a {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+  background: var(--color-sky);
+  color: var(--color-accent-dark);
+}
+
+.page-content {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
+
+.flying-bee {
+  position: absolute;
+  top: 3.5rem;
+  right: 10%;
+  z-index: 2;
+  width: 2.8rem;
+  height: 2.2rem;
+  animation: bee-flight 8s ease-in-out infinite;
+}
+
+.bee-body {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.65rem;
+  width: 1.45rem;
+  height: 0.9rem;
+  border: 2px solid var(--color-text);
+  border-radius: 50%;
+  background: repeating-linear-gradient(90deg, #f2c95c 0 0.3rem, var(--color-text) 0.3rem 0.5rem);
+  transform: rotate(-12deg);
+}
+
+.bee-body::after {
+  position: absolute;
+  top: 0.2rem;
+  right: -0.28rem;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--color-text);
+  content: "";
+}
+
+.bee-wing {
+  position: absolute;
+  width: 0.95rem;
+  height: 0.65rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  background: rgba(220, 236, 232, 0.82);
+}
+
+.bee-wing-left {
+  top: 0.15rem;
+  left: 0.55rem;
+  transform: rotate(-28deg);
+}
+
+.bee-wing-right {
+  top: 0.05rem;
+  left: 1.2rem;
+  transform: rotate(22deg);
+}
+
+@keyframes bee-flight {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-3deg);
+  }
+
+  35% {
+    transform: translate(-1.5rem, 1rem) rotate(5deg);
+  }
+
+  70% {
+    transform: translate(1rem, 2rem) rotate(-6deg);
+  }
+}
+
+.about {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  gap: 4rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.profile-photo-wrap {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 28% 28% 28% 10%;
+  background: var(--color-surface);
+  box-shadow: 10px 10px 0 var(--color-peach);
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transform: scale(1.2);
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--color-accent);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  line-height: 1.05;
+}
+
+h1::after {
+  width: 2.8rem;
+  height: 0.35rem;
+  display: block;
+  margin-top: 1.25rem;
+  border-radius: 999px;
+  background: var(--color-peach);
+  content: "";
+}
+
+.bio,
+.intro {
+  max-width: 36rem;
+  margin: 1.5rem 0 2rem;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+}
+
+.button-link {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-accent-dark);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button-link:hover {
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.assignment-list {
+  min-height: 8rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+}
+
+.portfolio-entry {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.portfolio-entry h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.portfolio-entry p {
+  max-width: 42rem;
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+}
+
+.review-content {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.review-content h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.review-content h2 {
+  margin: 2rem 0 1rem;
+  font-size: 1.65rem;
+  line-height: 1.25;
+}
+
+.review-content article p {
+  margin: 1rem 0;
+}
+
+.resume-content {
+  width: min(100% - 3rem, 1100px);
+}
+
+.resume-sheet {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3.75rem);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: 8px 8px 0 var(--color-sky);
+}
+
+.resume-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.resume-header h1 {
+  font-size: 2.8rem;
+}
+
+.resume-header h1::after {
+  display: none;
+}
+
+.resume-header address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+  font-style: normal;
+}
+
+.resume-section {
+  margin-top: 1.75rem;
+}
+
+.resume-section h2 {
+  margin: 0 0 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-accent-dark);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.resume-entry + .resume-entry {
+  margin-top: 1.25rem;
+}
+
+.resume-entry-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1rem;
+}
+
+.resume-entry h3,
+.resume-entry-heading p,
+.resume-entry > p {
+  margin: 0;
+}
+
+.resume-entry h3 {
+  font-size: 1rem;
+}
+
+.resume-entry-heading > p:not(.resume-date) {
+  color: var(--color-muted);
+}
+
+.resume-date {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--color-muted);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.86rem;
+  text-align: right;
+}
+
+.resume-role {
+  color: var(--color-accent-dark);
+  font-style: italic;
+}
+
+.resume-entry ul,
+.resume-section > ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.resume-entry li,
+.resume-section > ul li {
+  padding-left: 0.15rem;
+}
+
+.resume-entry li + li,
+.resume-section > ul li + li {
+  margin-top: 0.25rem;
+}
+
+.site-footer {
+  position: relative;
+  margin-top: 2.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer::before,
+.site-footer::after {
+  position: absolute;
+  bottom: 100%;
+  width: 100%;
+  height: 4.5rem;
+  content: "";
+  clip-path: polygon(0 100%, 0 76%, 14% 28%, 25% 69%, 39% 10%, 54% 73%, 68% 35%, 80% 76%, 91% 20%, 100% 68%, 100% 100%);
+}
+
+.site-footer::before {
+  background: var(--color-sky);
+}
+
+.site-footer::after {
+  bottom: calc(100% - 0.7rem);
+  background: var(--color-accent);
+  opacity: 0.72;
+  transform: scaleX(-1);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 2rem, var(--content-width));
+  }
+
+  .page-content {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .resume-content {
+    width: min(100% - 2rem, 1100px);
+  }
+
+  .resume-sheet {
+    padding: 1.25rem;
+  }
+
+  .resume-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .resume-entry-heading {
+    grid-template-columns: 1fr;
+    row-gap: 0.1rem;
+  }
+
+  .resume-date {
+    grid-column: 1;
+    grid-row: auto;
+    text-align: left;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .profile-photo-wrap {
+    width: min(100%, 220px);
+  }
+}
